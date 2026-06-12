@@ -33,6 +33,11 @@ export default function Navbar() {
                 Orders
               </NavLink>
             )}
+            {user && user.isAdmin && (
+              <NavLink to="/admin" className={linkClass}>
+                Admin
+              </NavLink>
+            )}
 
             <div className="flex items-center gap-4 ml-4">
               {user ? (
@@ -163,6 +168,15 @@ export default function Navbar() {
                   onClick={() => setMobileOpen(false)}
                 >
                   Orders
+                </NavLink>
+              )}
+              {user && user.isAdmin && (
+                <NavLink
+                  to="/admin"
+                  className={linkClass}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  Admin
                 </NavLink>
               )}
               {user ? (

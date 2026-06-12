@@ -6,7 +6,7 @@ const router = Router();
 
 router.post("/", protect, async (req, res, next) => {
   try {
-    const { items, shippingAddress, paymentMethod, itemsPrice, shippingPrice, totalPrice } = req.body;
+    const { items, shippingAddress, paymentMethod, itemsPrice, shippingPrice, totalPrice, isPaid, paidAt } = req.body;
 
     if (!items || items.length === 0) {
       return res.status(400).json({ message: "No order items" });
@@ -20,6 +20,8 @@ router.post("/", protect, async (req, res, next) => {
       itemsPrice,
       shippingPrice,
       totalPrice,
+      isPaid: isPaid || false,
+      paidAt: paidAt || null,
     });
 
     res.status(201).json(order);
@@ -77,6 +79,23 @@ router.put("/:id/pay", protect, async (req, res, next) => {
     order.isPaid = true;
     order.paidAt = Date.now();
     order.paymentResult = req.body;
+
+    const updated = await order.save();
+    res.json(updated);
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.put("/:id/deliver", protect, adminOnly, async (req, res, next) => {
+  try {
+    const order = await Order.findById(req.params.id);
+    if (!order) {
+      return res.status(404).json({ message: "Order not found" });
+    }
+
+    order.isDelivered = true;
+    order.deliveredAt = Date.now();
 
     const updated = await order.save();
     res.json(updated);

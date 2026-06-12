@@ -40,7 +40,7 @@ export default function OrderConfirm() {
         shippingPrice: 0,
         totalPrice: order.subtotal,
         isPaid: true,
-        paidAt: new Date(),
+        paidAt: new Date().toISOString(),
       }),
     })
       .then((res) => res.json())
